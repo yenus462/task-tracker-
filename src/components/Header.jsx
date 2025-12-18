@@ -1,7 +1,7 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { TaskContext } from "../store/taskContext";
 
-const Header = () => {
+function Header() {
   const { darkMode, setDarkMode } = useContext(TaskContext);
 
   const toggleDarkMode = () => {
@@ -11,30 +11,25 @@ const Header = () => {
   return (
     <header
       style={{
-        padding: "20px",
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
+        padding: "1rem",
+        textAlign: "center",
         backgroundColor: darkMode ? "#333" : "#f5f5f5",
-        color: darkMode ? "#fff" : "#000",
+        color: darkMode ? "#f5f5f5" : "#333",
       }}
     >
       <h1>Task Tracker</h1>
       <button
         onClick={toggleDarkMode}
         style={{
-          padding: "8px 16px",
+          marginTop: "0.5rem",
+          padding: "0.5rem 1rem",
           cursor: "pointer",
-          backgroundColor: darkMode ? "#555" : "#ddd",
-          color: darkMode ? "#fff" : "#000",
-          border: "none",
-          borderRadius: "4px",
         }}
       >
         {darkMode ? "Light Mode" : "Dark Mode"}
       </button>
     </header>
   );
-};
+}
 
 export default Header;

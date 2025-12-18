@@ -3,26 +3,25 @@ import { createContext, useState, useEffect } from "react";
 // Create the context
 export const TaskContext = createContext();
 
-// Create the provider
-export const TaskProvider = ({ children }) => {
-  // State for tasks, load from localStorage if available
-  const [tasks, setTasks] = useState(() => {
+export function TaskProvider({ children }) {
+  const [tasks, setTasks] = useState([]);
+  const [darkMode, setDarkMode] = useState(false);
+
+  // Load tasks and darkMode from localStorage on first render
+  useEffect(() => {
     const storedTasks = localStorage.getItem("tasks");
-    return storedTasks ? JSON.parse(storedTasks) : [];
-  });
+    const storedDarkMode = localStorage.getItem("darkMode");
+
+    if (storedTasks) setTasks(JSON.parse(storedTasks));
+    if (storedDarkMode) setDarkMode(JSON.parse(storedDarkMode));
+  }, []);
 
   // Save tasks to localStorage whenever tasks change
   useEffect(() => {
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }, [tasks]);
 
-  // Dark mode state, load from localStorage if available
-  const [darkMode, setDarkMode] = useState(() => {
-    const storedMode = localStorage.getItem("darkMode");
-    return storedMode ? JSON.parse(storedMode) : false;
-  });
-
-  // Save dark mode preference to localStorage
+  // Save darkMode to localStorage whenever it changes
   useEffect(() => {
     localStorage.setItem("darkMode", JSON.stringify(darkMode));
   }, [darkMode]);
@@ -32,4 +31,4 @@ export const TaskProvider = ({ children }) => {
       {children}
     </TaskContext.Provider>
   );
-};
+}

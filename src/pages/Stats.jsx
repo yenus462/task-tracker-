@@ -1,30 +1,46 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { TaskContext } from "../store/taskContext";
-import Header from "../components/Header";
+import { Link } from "react-router-dom";
 
-const Stats = () => {
+function Stats() {
   const { tasks, darkMode } = useContext(TaskContext);
 
-  const totalTasks = tasks.length;
-  const completedTasks = tasks.filter((task) => task.completed).length;
-  const remainingTasks = totalTasks - completedTasks;
+  const total = tasks.length;
+  const completed = tasks.filter((t) => t.completed).length;
+  const remaining = total - completed;
 
   return (
     <div
       style={{
         minHeight: "100vh",
-        padding: "20px",
-        backgroundColor: darkMode ? "#121212" : "#f0f0f0",
-        color: darkMode ? "#fff" : "#000",
+        backgroundColor: darkMode ? "#222" : "#fff",
+        color: darkMode ? "#f5f5f5" : "#333",
+        transition: "all 0.3s",
+        padding: "2rem",
+        textAlign: "center",
       }}
     >
-      <Header />
-      <h2>Task Statistics</h2>
-      <p>Total tasks: {totalTasks}</p>
-      <p>Completed tasks: {completedTasks}</p>
-      <p>Remaining tasks: {remainingTasks}</p>
+      <h1>Task Statistics</h1>
+      <p>Total Tasks: {total}</p>
+      <p>Completed Tasks: {completed}</p>
+      <p>Remaining Tasks: {remaining}</p>
+
+      <Link
+        to="/"
+        style={{
+          display: "inline-block",
+          marginTop: "1rem",
+          padding: "0.5rem 1rem",
+          backgroundColor: darkMode ? "#444" : "#ddd",
+          color: darkMode ? "#f5f5f5" : "#333",
+          textDecoration: "none",
+          borderRadius: "5px",
+        }}
+      >
+        Go Back
+      </Link>
     </div>
   );
-};
+}
 
 export default Stats;

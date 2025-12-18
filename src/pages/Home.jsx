@@ -1,19 +1,19 @@
-import React, { useContext } from "react";
 import Header from "../components/Header";
 import TaskInput from "../components/TaskInput";
 import TaskList from "../components/TaskList";
+import { useContext } from "react";
 import { TaskContext } from "../store/taskContext";
 
-const Home = () => {
+function Home() {
   const { darkMode } = useContext(TaskContext);
 
   return (
     <div
       style={{
         minHeight: "100vh",
-        padding: "20px",
-        backgroundColor: darkMode ? "#121212" : "#f0f0f0",
-        color: darkMode ? "#fff" : "#000",
+        backgroundColor: darkMode ? "#222" : "#fff",
+        color: darkMode ? "#f5f5f5" : "#333",
+        transition: "all 0.3s",
       }}
     >
       <Header />
@@ -21,6 +21,6 @@ const Home = () => {
       <TaskList />
     </div>
   );
-};
+}
 
 export default Home;

@@ -1,21 +1,21 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { TaskContext } from "../store/taskContext";
 import TaskItem from "./TaskItem";
 
-const TaskList = () => {
+function TaskList() {
   const { tasks } = useContext(TaskContext);
 
   if (tasks.length === 0) {
-    return <p style={{ marginTop: "20px" }}>No tasks added yet.</p>;
+    return <p style={{ textAlign: "center" }}>No tasks added yet.</p>;
   }
 
   return (
-    <div style={{ marginTop: "20px" }}>
+    <ul style={{ listStyle: "none", padding: 0, maxWidth: "400px", margin: "0 auto" }}>
       {tasks.map((task) => (
         <TaskItem key={task.id} task={task} />
       ))}
-    </div>
+    </ul>
   );
-};
+}
 
 export default TaskList;

@@ -1,47 +1,40 @@
-import React, { useState, useContext } from "react";
+import { useState, useContext } from "react";
 import { TaskContext } from "../store/taskContext";
 
-const TaskInput = () => {
+function TaskInput() {
   const { tasks, setTasks } = useContext(TaskContext);
-  const [taskText, setTaskText] = useState("");
+  const [text, setText] = useState("");
 
-  const handleAddTask = () => {
-    if (taskText.trim() === "") return; // Prevent empty tasks
+  const addTask = () => {
+    if (text.trim() === "") return;
 
     const newTask = {
       id: Date.now(),
-      text: taskText,
+      text: text.trim(),
       completed: false,
     };
 
-    setTasks([...tasks, newTask]); // Add task to global state
-    setTaskText(""); // Clear input
+    setTasks([newTask, ...tasks]);
+    setText("");
   };
 
   return (
-    <div style={{ margin: "20px 0", display: "flex", gap: "10px" }}>
+    <div style={{ textAlign: "center", margin: "1rem 0" }}>
       <input
         type="text"
-        value={taskText}
-        onChange={(e) => setTaskText(e.target.value)}
-        placeholder="Enter a task"
-        style={{ flex: 1, padding: "8px", borderRadius: "4px", border: "1px solid #ccc" }}
+        value={text}
+        placeholder="Enter a task..."
+        onChange={(e) => setText(e.target.value)}
+        style={{ padding: "0.5rem", width: "250px" }}
       />
       <button
-        onClick={handleAddTask}
-        style={{
-          padding: "8px 16px",
-          cursor: "pointer",
-          backgroundColor: "#007bff",
-          color: "#fff",
-          border: "none",
-          borderRadius: "4px",
-        }}
+        onClick={addTask}
+        style={{ padding: "0.5rem 1rem", marginLeft: "0.5rem", cursor: "pointer" }}
       >
         Add Task
       </button>
     </div>
   );
-};
+}
 
 export default TaskInput;

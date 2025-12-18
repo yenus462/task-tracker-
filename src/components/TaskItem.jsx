@@ -1,56 +1,34 @@
-import React, { useContext } from "react";
+import { useContext } from "react";
 import { TaskContext } from "../store/taskContext";
 
-const TaskItem = ({ task }) => {
+function TaskItem({ task }) {
   const { tasks, setTasks } = useContext(TaskContext);
 
-  // Toggle task completion
-  const toggleComplete = () => {
-    const updatedTasks = tasks.map((t) =>
+  const toggleCompleted = () => {
+    const updated = tasks.map(t =>
       t.id === task.id ? { ...t, completed: !t.completed } : t
     );
-    setTasks(updatedTasks);
+    setTasks(updated);
   };
 
-  // Delete task
   const deleteTask = () => {
-    const updatedTasks = tasks.filter((t) => t.id !== task.id);
-    setTasks(updatedTasks);
+    setTasks(tasks.filter(t => t.id !== task.id));
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        padding: "8px 12px",
-        border: "1px solid #ccc",
-        borderRadius: "4px",
-        marginBottom: "8px",
-        backgroundColor: task.completed ? "#d4edda" : "#f9f9f9",
-        textDecoration: task.completed ? "line-through" : "none",
-      }}
-    >
-      <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        <input type="checkbox" checked={task.completed} onChange={toggleComplete} />
-        <span>{task.text}</span>
-      </div>
-      <button
-        onClick={deleteTask}
-        style={{
-          backgroundColor: "#dc3545",
-          color: "#fff",
-          border: "none",
-          padding: "4px 8px",
-          borderRadius: "4px",
-          cursor: "pointer",
-        }}
-      >
-        Delete
-      </button>
-    </div>
+    <li className={task.completed ? "completed" : ""}>
+      <span>
+        <input
+          type="checkbox"
+          checked={task.completed}
+          onChange={toggleCompleted}
+          style={{ marginRight: "0.5rem" }}
+        />
+        {task.text}
+      </span>
+      <button onClick={deleteTask}>Delete</button>
+    </li>
   );
-};
+}
 
 export default TaskItem;
